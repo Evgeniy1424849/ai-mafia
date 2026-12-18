@@ -1,0 +1,556 @@
+/* The art and all hit regions share a single coordinate space. */
+body:has(.district) {
+  overflow: hidden;
+}
+.menu:has(.district) > :not(dialog, .district) {
+  display: none;
+}
+.menu:has(.district) {
+  min-height: 100dvh;
+  background: var(--ink);
+}
+.district:focus {
+  outline: none;
+}
+.district {
+  -webkit-tap-highlight-color: transparent;
+  --trim: clamp(22px, 3vw, 60px);
+  --top: clamp(18px, 3vh, 38px);
+  --seal: clamp(42px, min(3.45vw, 6vh), 60px);
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0c131b;
+  color: var(--paper);
+}
+.tracking {
+  position: absolute;
+  inset: -6px;
+  display: grid;
+  place-items: center;
+  transition: transform 950ms ease-out;
+  pointer-events: none;
+}
+.panorama {
+  position: relative;
+  isolation: isolate;
+  width: max(100%, min(148dvh, 111vw));
+  height: max(min(100%, 75vw), min(51vw, 112dvh));
+  transition:
+    transform 0.55s var(--ease-out),
+    transform-origin 0s 0.55s;
+}
+.panorama[data-focus="true"] {
+  transform: scale(1.145);
+  transition-delay: 0s;
+}
+.art,
+.facades,
+.panorama:after,
+.district:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.art {
+  user-select: none;
+  mask-image: linear-gradient(transparent, #000 8% 92%, transparent);
+}
+.panorama:after {
+  content: "";
+  background: #09142229;
+}
+.district:before {
+  content: "";
+  background: linear-gradient(
+    #070e19e8,
+    transparent 19%,
+    transparent 84%,
+    #060d17ed
+  );
+  z-index: 2;
+}
+.facades {
+  z-index: 1;
+  mix-blend-mode: screen;
+}
+.facades polygon {
+  pointer-events: fill;
+  cursor: pointer;
+  fill: url(#windowLight);
+  fill-opacity: 0;
+  transition: fill-opacity 0.32s ease;
+}
+.facades polygon[data-lit="true"] {
+  fill-opacity: 0.28;
+}
+.clouds,
+.ripples {
+  position: absolute;
+  pointer-events: none;
+}
+.clouds {
+  top: 0;
+  left: 25%;
+  width: 55%;
+  height: 16%;
+  opacity: 0.28;
+  transform: rotate(-6deg);
+  background:
+    radial-gradient(ellipse at 33% 50%, #c8d8e45c, transparent 45%),
+    radial-gradient(ellipse at 68% 36%, #b5c8d670, transparent 41%);
+}
+.ripples {
+  bottom: 3%;
+  left: 46%;
+  width: 37%;
+  height: 9%;
+  mask-image: radial-gradient(ellipse, #000, transparent 72%);
+  background: repeating-linear-gradient(
+    3deg,
+    transparent 0 5px,
+    #ffd89060 6px,
+    transparent 7px 10px
+  );
+  opacity: 0.38;
+}
+@keyframes currents {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: translate(-3px, -2px) scaleY(0.88);
+  }
+  45% {
+    opacity: 0.48;
+    transform: translate(4px, 1px) scaleY(1.08);
+  }
+  70% {
+    opacity: 0.23;
+    transform: translate(0, 1px);
+  }
+}
+@keyframes winds {
+  from {
+    transform: translateX(-27%) rotate(-6deg);
+  }
+  to {
+    transform: translateX(17%) rotate(-4deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .clouds {
+    animation: winds 42s ease-in-out infinite alternate;
+  }
+  .ripples {
+    animation: currents 6s ease-in-out infinite;
+  }
+}
+.mapHead,
+.mapFoot {
+  position: absolute;
+  z-index: 4;
+  left: var(--trim);
+  right: var(--trim);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.mapHead {
+  top: var(--top);
+  height: 44px;
+}
+.mapFoot {
+  bottom: max(var(--top), env(safe-area-inset-bottom));
+}
+.mapHead button,
+.mapFoot button,
+body:has(.district) .sound {
+  pointer-events: auto;
+  color: var(--paper);
+  text-shadow: 0 1px 4px #070e14;
+  min-height: 44px;
+  letter-spacing: 0.03em;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.mapHead button:hover,
+.mapFoot button:hover {
+  color: var(--gold);
+}
+.mapHead svg,
+.mapFoot svg,
+body:has(.district) .sound svg {
+  color: var(--gold);
+  width: 21px;
+  height: 21px;
+}
+.mapBack {
+  font-size: 16px;
+}
+.mapBack svg {
+  width: 24px;
+  height: 24px;
+}
+.mapHead .mapGear,
+body:has(.district) .sound {
+  height: 44px;
+  width: 44px;
+  border: 1px solid #b69a6070;
+  background: #101924cc;
+  border-radius: 50%;
+}
+.mapHead .mapGear {
+  margin-right: 55px;
+}
+body:has(.district) .sound {
+  top: clamp(18px, 3vh, 38px);
+  right: clamp(22px, 3vw, 60px);
+  z-index: 9;
+}
+.mapHead h2 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font: 700 clamp(26px, 2.55vw, 44px)/1.15 var(--serif);
+  letter-spacing: 0.025em;
+  text-shadow: 0 2px 5px #0d1827;
+}
+.mapHead i {
+  width: clamp(42px, 7vw, 112px);
+  height: 1px;
+  background: var(--brass);
+  position: relative;
+}
+.mapHead i:before {
+  content: "";
+  position: absolute;
+  width: 60%;
+  height: 7px;
+  top: -4px;
+  right: 0;
+  border-block: 1px solid #b69a6091;
+}
+.mapHead i:after {
+  content: "";
+  position: absolute;
+  right: -4px;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  background: var(--gold);
+  transform: rotate(45deg);
+}
+.mapHead i:last-child {
+  transform: rotate(180deg);
+}
+.mapFoot button {
+  font-size: 14px;
+  padding: 0 12px;
+  border-block: 1px solid #b69a606e;
+  background: #1014199c;
+}
+.mapFoot button:hover,
+.mapHead .mapGear:hover,
+body:has(.district) .sound:hover {
+  background: var(--navy);
+}
+.mapStatus {
+  position: absolute;
+  top: 48%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 14px;
+  background: var(--ink);
+  z-index: 4;
+}
+.directory button {
+  width: 100%;
+  display: flex;
+  gap: 16px;
+  text-align: left;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.directory button:hover {
+  background: var(--navy);
+}
+.directory button span {
+  margin-right: auto;
+}
+.directory svg {
+  color: var(--gold);
+  width: 24px;
+}
+.directory svg:last-child {
+  width: 18px;
+}
+.anchor {
+  position: absolute;
+  z-index: 3;
+  pointer-events: auto;
+  width: 0;
+  height: 0;
+}
+.anchor.current {
+  z-index: 5;
+}
+.pin {
+  position: absolute;
+  left: calc(var(--seal) / -2);
+  top: calc(var(--seal) / -2);
+  width: var(--seal);
+  height: var(--seal);
+  border-radius: 50%;
+  color: #ebd29d;
+  min-width: 0;
+}
+.pin:not(:disabled):hover {
+  filter: none;
+}
+.seal {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #101b27;
+  border: 1px solid #e0c18a;
+  box-shadow:
+    0 3px 9px #05080ba6,
+    0 0 0 2px #0b121d,
+    inset 0 0 0 3px #101b27,
+    inset 0 0 0 4px #b69a6070;
+  transition:
+    background 0.24s,
+    transform 0.24s var(--ease-out);
+}
+.seal svg {
+  width: 55%;
+  stroke-width: 1.5;
+}
+.seal:before,
+.seal:after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 3px);
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  background: var(--brass);
+  border: 1px solid #1c1b19;
+}
+.seal:before {
+  left: -5px;
+}
+.seal:after {
+  right: -5px;
+}
+.pin[data-place="Классика"] .seal,
+.current .seal {
+  background: var(--wine);
+  color: var(--paper);
+}
+.pin[data-place="Классика"] .seal {
+  transform: scale(1.13);
+}
+.current .pin .seal {
+  transform: translateY(-3px) scale(1.13);
+  border-color: var(--paper);
+}
+.caption {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  letter-spacing: 0.02em;
+  font: 700 clamp(15px, 1.15vw, 20px)/1.35 var(--serif);
+  color: #fff1da;
+  text-shadow:
+    0 1px 3px #05080b,
+    0 0 5px #070c13;
+  isolation: isolate;
+}
+.caption:before {
+  content: "";
+  position: absolute;
+  inset: -4px -23px -6px;
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #09111dea 17% 83%,
+    transparent
+  );
+}
+.brief {
+  position: absolute;
+  width: 218px;
+  padding: 14px 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: left;
+  white-space: normal;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  background: #101923f7;
+  color: #dededb;
+  border-left: 2px solid var(--brass);
+  box-shadow: 0 5px 18px #080c1285;
+  pointer-events: none;
+}
+[data-side="left"] .brief {
+  right: calc(100% + 22px);
+}
+[data-side="right"] .brief {
+  left: calc(100% + 22px);
+}
+.brief strong {
+  display: block;
+  font: 700 17px/1.25 var(--serif);
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brief {
+    animation: screenIn 0.2s both;
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .panorama {
+    width: max(100%, min(54dvh, 108vw));
+    height: max(100%, min(156vw, 123dvh));
+  }
+  .ripples {
+    left: 4%;
+    bottom: 8%;
+    width: 52%;
+    height: 7%;
+  }
+  .clouds {
+    left: 10%;
+    width: 82%;
+    height: 20%;
+  }
+  .district {
+    --seal: clamp(37px, 5.2vh, 48px);
+  }
+  .caption {
+    font-size: clamp(12px, 1.9vw, 17px);
+  }
+}
+@media (max-width: 740px), (max-height: 530px) {
+  .district {
+    --top: 12px;
+    --trim: 14px;
+  }
+  .mapHead h2 {
+    font-size: clamp(19px, 4.9vw, 25px);
+  }
+  .mapHead i,
+  .mapBack span {
+    display: none;
+  }
+  .mapBack {
+    width: 40px;
+  }
+  .mapHead .mapGear,
+  body:has(.district) .sound {
+    width: 37px;
+    height: 40px;
+    border: none;
+    background: none;
+  }
+  .mapHead .mapGear {
+    margin-right: 37px;
+  }
+  body:has(.district) .sound {
+    right: 14px;
+    top: 12px;
+  }
+  .mapFoot button {
+    font-size: 12px;
+    padding-inline: 8px;
+    gap: 8px;
+  }
+  .mapFoot svg {
+    width: 17px;
+  }
+  .caption {
+    font-size: 12px;
+    top: calc(100% + 4px);
+  }
+  .brief {
+    width: min(165px, 40vw);
+    font-size: 11px;
+    padding: 8px 10px;
+  }
+  .brief strong {
+    font-size: 14px;
+  }
+  [data-side="left"] .brief {
+    right: calc(100% + 10px);
+  }
+  [data-side="right"] .brief {
+    left: calc(100% + 10px);
+  }
+}
+@media (max-width: 380px) {
+  .mapHead h2 {
+    font-size: 17px;
+    left: 45%;
+  }
+  .district {
+    --seal: 33px;
+    --trim: 8px;
+  }
+  .caption {
+    font-size: 11px;
+  }
+  .mapFoot button {
+    font-size: 11px;
+  }
+  .mapHead .mapGear {
+    margin-right: 42px;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .district {
+    --seal: 32px;
+    --top: 5px;
+  }
+  .mapFoot button {
+    font-size: 11px;
+    min-height: 36px;
+  }
+  .mapHead h2 {
+    font-size: 20px;
+  }
+  body:has(.district) .sound {
+    top: 5px;
+  }
+  .caption {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panorama[data-focus="true"],
+  .tracking {
+    transform: none !important;
+  }
+}

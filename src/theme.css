@@ -1,0 +1,224 @@
+:root {
+  --ink: #101419;
+  --navy: #202d3a;
+  --brass: #b69a60;
+  --wine: #732434;
+  --paper: #f4ecda;
+  --gold: #dfc38b;
+  --edge: #b69a6059;
+  --muted: #c3c4c3;
+  --serif: "PT Serif", Georgia, serif;
+  --title: "Cinzel", var(--serif);
+  --ease-out: cubic-bezier(0.2, 0.72, 0.18, 1);
+  background: var(--ink);
+  color: var(--paper);
+}
+:focus-visible {
+  outline-color: var(--gold);
+}
+.icon,
+.selector,
+.paths button,
+.face.self {
+  background: #111923eb;
+  color: var(--gold);
+  border-color: #b69a607d;
+}
+.icon:hover,
+.selector:hover,
+.paths button:hover,
+.option:hover {
+  background: var(--navy);
+}
+.primary {
+  background: var(--wine);
+  border: 1px solid #b79465;
+  box-shadow:
+    inset 0 0 0 3px var(--wine),
+    inset 0 0 0 4px #c7a87070;
+  color: var(--paper);
+}
+.primary,
+.selector,
+.paths button,
+.option {
+  border-radius: 3px;
+}
+.menu {
+  background-image:
+    linear-gradient(90deg, #070e17cd, #1014197d 38%, transparent 74%),
+    url(/city.png);
+}
+.crest,
+.ornament,
+.tagline,
+.menu .profile,
+.links .help,
+.clubhouse {
+  color: #e2ccaa;
+}
+.menu .rain {
+  opacity: 0.54;
+}
+.menu .frame,
+.menu .frame i {
+  border-color: #b69a607a;
+}
+.menu .tagline {
+  text-shadow: 0 1px 3px var(--ink);
+}
+h2,
+dialog h2,
+.role h2,
+.action h3 {
+  color: var(--paper);
+}
+dialog,
+.board .panel,
+.result .panel,
+.board .chat {
+  border-color: var(--edge);
+  background: var(--ink);
+  border-radius: 6px;
+}
+dialog {
+  box-shadow: 0 16px 55px #04090f96;
+  border: 1px solid #8e7954;
+}
+dialog article {
+  background: linear-gradient(155deg, #1b2734, transparent 260px);
+}
+dialog h2 {
+  font: 700 clamp(22px, 3vw, 28px)/1.2 var(--serif);
+  padding: 0 32px 18px 0;
+  border-bottom: 1px solid var(--edge);
+  position: relative;
+}
+dialog h2:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: var(--brass);
+  position: absolute;
+  bottom: -3px;
+  left: 1px;
+  transform: rotate(45deg);
+}
+dialog .close {
+  z-index: 1;
+  background: transparent;
+  border: none;
+}
+dialog::backdrop {
+  background: #060d16ae;
+  backdrop-filter: none;
+}
+dialog .modes button,
+dialog .social button,
+.option {
+  color: var(--paper);
+}
+.option small,
+dialog small,
+.panel small {
+  line-height: 1.45;
+}
+.board.spatial {
+  background: #0d131a;
+}
+.board .chat h3,
+.board .chat form {
+  border-color: var(--edge);
+}
+.board .role.panel {
+  background: #261b23;
+}
+.board .role h2,
+.board .action h3 {
+  font-size: clamp(17px, 1.42vw, 23px);
+}
+.board .player {
+  border-color: #988057;
+}
+.board input,
+dialog input,
+dialog textarea,
+dialog select {
+  background-color: #0b1118;
+  border-color: #526172;
+}
+.board .speaking {
+  outline-color: var(--gold);
+}
+.board .chat .line strong {
+  color: var(--gold);
+}
+.board .player span:last-of-type {
+  color: var(--paper);
+}
+@media (max-width: 1150px) {
+  .board .role h2,
+  .board .action h3 {
+    font-size: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .board .role h2,
+  .board .action h3 {
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 4/5) {
+  .menu {
+    background-color: var(--ink);
+    background-image:
+      linear-gradient(0deg, var(--ink) 40%, transparent 72%), url(/city.png);
+  }
+}
+@media (max-width: 440px) {
+  dialog article {
+    padding: 24px 18px;
+  }
+  dialog .close {
+    right: 7px;
+    top: 13px;
+  }
+}
+@keyframes dossierIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes screenIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: dossierIn 0.24s var(--ease-out) both;
+  }
+  dialog::backdrop {
+    animation: screenIn 0.22s ease both;
+  }
+  .district,
+  .result,
+  .menu:not(:has(.district)) .intro,
+  .board {
+    animation: screenIn 0.34s ease both;
+  }
+  .menu:has(.panorama[data-focus="true"]) dialog[open] {
+    animation-delay: 0.15s;
+  }
+  .menu:has(.panorama[data-focus="true"]) dialog::backdrop {
+    animation-duration: 0.46s;
+  }
+}

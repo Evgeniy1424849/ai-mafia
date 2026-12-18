@@ -1,0 +1,41 @@
+{
+  "name": "ai-mafia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5188 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "check:extended": "node tests/advanced.mjs",
+    "check:atlas": "node tests/atlas.mjs",
+    "check:club": "node tests/club.mjs",
+    "check:browser": "node tests/browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "latest",
+    "@fontsource/cinzel": "latest",
+    "@fontsource/pt-serif": "^5.3.1",
+    "@react-three/fiber": "^9.8.2",
+    "@types/three": "^0.187.0",
+    "lucide-react": "latest",
+    "react": "^19",
+    "react-dom": "^19",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "@playwright/cli": "latest",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "playwright": "latest",
+    "prettier": "^3",
+    "typescript": "~5.9",
+    "typescript-eslint": "^8",
+    "vite": "^7"
+  }
+}

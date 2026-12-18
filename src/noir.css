@@ -1,0 +1,318 @@
+.hall {
+  position: relative;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  background: #110f17;
+  container: hall / size;
+  border-radius: 12px;
+  border: 1px solid #755439;
+  touch-action: none;
+  cursor: grab;
+}
+.hall:not(.still, .loading)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/sky.png) 32% 0 / max(68cqw, 124cqh) auto repeat-x;
+}
+@container hall (aspect-ratio < 1.3) {
+  .hall > div:first-child:not(.lens) {
+    mask-image: linear-gradient(transparent, black 24%);
+  }
+}
+.still span {
+  padding: 12px 16px;
+  background: #100c0be6;
+  border-radius: 8px;
+  text-align: center;
+  max-width: 90%;
+}
+.hall:active {
+  cursor: grabbing;
+}
+.hall:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    transparent 40%,
+    #0603088a 102%
+  );
+}
+.loading,
+.still {
+  display: grid;
+  place-items: center;
+  background: #151116 url(/city.png) center/cover;
+  color: #fff4d7;
+}
+.lens {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #efd5a8;
+  z-index: 2;
+  background: #100c0bbf;
+  border: 1px solid #cf9c624f;
+  padding: 2px 6px;
+  border-radius: 7px;
+}
+.lens button {
+  width: 34px;
+  height: 34px;
+}
+.lens > svg {
+  margin: 0 7px;
+}
+.lens button svg {
+  width: 18px;
+}
+.lens button:hover {
+  color: white;
+}
+.board .speaking {
+  outline: 2px solid #ffd388;
+  outline-offset: 1px;
+}
+.board .player:not(:disabled):not(.picked) {
+  box-shadow: none;
+}
+.board.spatial {
+  background: #100e0f;
+}
+@media (min-width: 801px) {
+  .board.spatial {
+    --pad: 2.4vw;
+    padding: 10px var(--pad) 22px;
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr) clamp(300px, 26.5vw, 456px);
+    grid-template-rows: 60px minmax(0, 1fr) auto auto;
+  }
+  .ingame {
+    right: 2.4vw;
+    top: 18px;
+  }
+  .board .changeView {
+    margin-right: 0;
+  }
+  .spatial .hall {
+    grid-area: 2/1;
+  }
+  .spatial .players {
+    grid-area: 3/1;
+    gap: 9px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  .spatial .player,
+  .spatial .player:disabled {
+    min-width: 69px;
+    height: clamp(76px, 11vh, 115px);
+    flex: 1;
+  }
+  .spatial .player {
+    container-type: size;
+  }
+  .spatial .player .face:not(.self) {
+    width: max(100cqw, 100cqh);
+    height: max(100cqw, 100cqh);
+  }
+  @media (max-width: 978px) {
+    .spatial .players:not(.wide) {
+      gap: 5px;
+    }
+    .spatial .players:not(.wide) .player {
+      min-width: 0;
+      height: clamp(70px, 9vw, 85px);
+    }
+    .board.spatial .players:not(.wide) .player span:last-of-type {
+      font-size: 12px;
+    }
+  }
+  .spatial .player span:last-of-type {
+    font-size: 14px;
+    padding-bottom: 6px;
+  }
+  .spatial .chat {
+    grid-area: 2/2/5;
+  }
+  .spatial .log {
+    padding: 0 16px;
+  }
+  .spatial .line {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .spatial .line .face {
+    width: 37px;
+  }
+  .spatial .chat form,
+  .spatial .chat h3 {
+    padding: 14px;
+  }
+  .spatial aside {
+    grid-area: 4/1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 1.65fr;
+    gap: 12px;
+  }
+  .spatial aside .panel {
+    padding: 14px 18px;
+  }
+  .spatial .role {
+    gap: 0 12px;
+  }
+  .spatial .role p {
+    margin: 4px 0 0;
+  }
+  .spatial .role h2 {
+    font-size: 24px;
+  }
+  .spatial .role svg {
+    width: 33px;
+  }
+  .spatial .action {
+    display: grid;
+    grid-template-columns: 1fr 45%;
+    align-items: center;
+    gap: 3px 14px;
+  }
+  .spatial .action h3 {
+    font-size: 22px;
+  }
+  .spatial .action p {
+    font-size: 13px;
+    grid-column: 1;
+  }
+  .spatial .action .primary {
+    grid-area: 1/2/3/3;
+    margin: 0;
+  }
+  .spatial .restart {
+    grid-column: 2;
+    font-size: 13px;
+  }
+}
+@media (min-width: 801px) and (max-width: 1150px),
+  (min-width: 801px) and (max-height: 730px) {
+  .spatial .action p,
+  .spatial .role:not(:has(.lucide-venetian-mask)) p {
+    display: none;
+  }
+  .spatial aside .panel {
+    padding: 10px;
+  }
+  .spatial .action h3,
+  .spatial .role h2 {
+    font-size: 19px;
+  }
+  .spatial .action .primary {
+    font-size: 14px;
+  }
+  .spatial .role svg {
+    display: none;
+  }
+  .spatial .role {
+    display: block;
+  }
+  .spatial .role p {
+    font-size: 12px;
+  }
+  .board.spatial {
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+}
+@media (min-width: 801px) and (max-width: 1030px) {
+  .spatial .action {
+    grid-template-columns: minmax(0,1fr) 50%;
+    column-gap: 6px;
+  }
+  .spatial .action .primary {
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+  .spatial .action .primary svg {
+    display: none;
+  }
+  .spatial .action h3 {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+  }
+}
+@media (max-width: 800px) {
+  .hall {
+    height: clamp(140px, 25dvh, 308px);
+    flex: none;
+    order: 1;
+  }
+  .spatial .chat {
+    order: 3;
+  }
+  .spatial aside {
+    order: 4;
+  }
+  .spatial .player,
+  .spatial .player:disabled {
+    min-width: 62px;
+    flex: 1 0 62px;
+    height: 74px;
+  }
+  .spatial .players {
+    gap: 8px;
+  }
+  .lens {
+    bottom: 6px;
+    left: 6px;
+    padding: 0 3px;
+  }
+  .lens button {
+    width: 28px;
+    height: 30px;
+  }
+  .lens > svg {
+    display: none;
+  }
+  .board .phase {
+    font-size: 13px;
+  }
+  .board header .changeView {
+    width: 28px;
+  }
+  .board header {
+    gap: 3px;
+  }
+}
+@media (max-width: 800px) and (max-height: 650px) {
+  .hall {
+    height: 125px;
+  }
+  .board:has(input:focus) .hall {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .board .phase {
+    left: 50%;
+    font-size: 12px;
+  }
+}
+@media (max-height: 480px) {
+  .board .players {
+    display: none;
+  }
+  .board .hall {
+    height: 115px;
+  }
+  .board.spatial .chat h3 {
+    display: none;
+  }
+}

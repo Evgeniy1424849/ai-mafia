@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "AI Mafia",
+  "short_name": "AI Mafia",
+  "lang": "ru",
+  "display": "standalone",
+  "start_url": "/",
+  "background_color": "#100e0d",
+  "theme_color": "#100e0d",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}
